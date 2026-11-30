@@ -1,6 +1,17 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// Custom media hostname used by `rewriteMediaUrls` (sitecore.config.ts); accepts a hostname or full URL
+const customMediaHostname = (() => {
+  const value = process.env.SITECORE_EXPERIENCE_EDGE_HOSTNAME?.trim();
+  if (!value) return undefined;
+  try {
+    return new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`).hostname;
+  } catch {
+    return undefined;
+  }
+})();
+
 const nextConfig: NextConfig = {
   // Allow specifying a distinct distDir when concurrently running app in a container
   distDir: process.env.NEXTJS_DIST_DIR || '.next',
@@ -31,6 +42,9 @@ const nextConfig: NextConfig = {
         hostname: 'xmc-*.**',
         port: '',
       },
+      ...(customMediaHostname
+        ? [{ protocol: 'https' as const, hostname: customMediaHostname, port: '' }]
+        : []),
     ],
     // Optimize image sizes for responsive loading
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
