@@ -30,8 +30,13 @@ const rewriteMediaUrl = (value: string): string =>
     }
 
     const tenantMediaPath = url.pathname.match(/^\/([^/]+)\/media(?=\/|$)/);
-    if (tenantMediaPath && tenantMediaPath[1] !== '-') {
-      url.pathname = url.pathname.slice(tenantMediaPath[1].length + 1);
+    if (
+      tenantMediaPath &&
+      tenantMediaPath[1] !== '-' &&
+      !url.pathname.startsWith('/v1/media/edge/images/')
+    ) {
+      const mediaPath = url.pathname.slice(tenantMediaPath[0].length);
+      url.pathname = `/v1/media/edge/images${mediaPath}`;
       changed = true;
     }
 
