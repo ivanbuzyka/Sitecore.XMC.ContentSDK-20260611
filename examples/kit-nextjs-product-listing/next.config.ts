@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { getMediaProxyRewrites, getMediaUrlRewriteConfig } from './src/lib/media-url-rewrite';
 
 // Custom media hostname used by `rewriteMediaUrls` (sitecore.config.ts); accepts a hostname or full URL
 const customMediaHostname = (() => {
@@ -11,6 +12,8 @@ const customMediaHostname = (() => {
     return undefined;
   }
 })();
+
+const mediaConfig = getMediaUrlRewriteConfig();
 
 const nextConfig: NextConfig = {
   // Allow specifying a distinct distDir when concurrently running app in a container
@@ -45,6 +48,15 @@ const nextConfig: NextConfig = {
       ...(customMediaHostname
         ? [{ protocol: 'https' as const, hostname: customMediaHostname, port: '' }]
         : []),
+      ...(mediaConfig.publicOrigin
+        ? [
+            {
+              protocol: new URL(mediaConfig.publicOrigin).protocol.slice(0, -1) as 'http' | 'https',
+              hostname: new URL(mediaConfig.publicOrigin).hostname,
+              port: new URL(mediaConfig.publicOrigin).port,
+            },
+          ]
+        : []),
     ],
     // Optimize image sizes for responsive loading
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -58,6 +70,8 @@ const nextConfig: NextConfig = {
   // Sitemap, robots, and AI JSON endpoints via rewrites; handlers live under app/api/
   rewrites: async () => {
     return [
+      // XP-style and Content SDK NextImage media URLs proxied to Edge; enabled by SITECORE_EDGE_MEDIA_TENANT
+      ...getMediaProxyRewrites(mediaConfig),
       {
         // sitemap.xml serves the main sitemap
         source: '/sitemap.xml',

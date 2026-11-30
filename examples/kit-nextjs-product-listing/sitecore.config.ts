@@ -1,47 +1,10 @@
 import { defineConfig } from '@sitecore-content-sdk/nextjs/config';
+import { createMediaUrlRewriter, getMediaUrlRewriteConfig } from './src/lib/media-url-rewrite';
 
-const customExperienceEdgeUrl = (() => {
-  const value = process.env.SITECORE_EXPERIENCE_EDGE_HOSTNAME?.trim();
-  if (!value) return undefined;
-  return new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`);
-})();
-
-const rewriteMediaUrl = (value: string): string =>
-  value.replace(/https?:\/\/[^"'<> \t\r\n]+/gi, (urlValue) => {
-    let url: URL;
-    try {
-      url = new URL(urlValue);
-    } catch {
-      return urlValue;
-    }
-
-    const isDefaultEdgeHost = url.hostname.toLowerCase() === 'edge.sitecorecloud.io';
-    const isCustomEdgeHost =
-      customExperienceEdgeUrl &&
-      url.hostname.toLowerCase() === customExperienceEdgeUrl.hostname.toLowerCase();
-
-    if (!isDefaultEdgeHost && !isCustomEdgeHost) return urlValue;
-
-    let changed = false;
-    if (isDefaultEdgeHost && customExperienceEdgeUrl) {
-      url.protocol = customExperienceEdgeUrl.protocol;
-      url.host = customExperienceEdgeUrl.host;
-      changed = true;
-    }
-
-    const tenantMediaPath = url.pathname.match(/^\/([^/]+)\/media(?=\/|$)/);
-    if (
-      tenantMediaPath &&
-      tenantMediaPath[1] !== '-' &&
-      !url.pathname.startsWith('/v1/media/edge/images/')
-    ) {
-      const mediaPath = url.pathname.slice(tenantMediaPath[0].length);
-      url.pathname = `/v1/media/edge/images${mediaPath}`;
-      changed = true;
-    }
-
-    return changed ? url.toString() : urlValue;
-  });
+// Rewrites Edge media URLs to the custom hostname; with SITECORE_EDGE_MEDIA_TENANT and
+// SITECORE_MEDIA_PUBLIC_ORIGIN set they become `<app origin>/-/media/<media library path>` URLs
+// served by the proxy in next.config.ts.
+const rewriteMediaUrl = createMediaUrlRewriter(getMediaUrlRewriteConfig());
 
 /**
  * @type {import('@sitecore-content-sdk/nextjs/config').SitecoreConfig}
