@@ -1,12 +1,12 @@
 'use client';
 
 import {
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
   Page,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { IGQLImageField, IGQLLinkField, IGQLRichTextField, IGQLTextField } from 'src/types/igql';
 import { Button } from 'shadcd/components/ui/button';
 import { useMemo, useState, type JSX } from 'react';

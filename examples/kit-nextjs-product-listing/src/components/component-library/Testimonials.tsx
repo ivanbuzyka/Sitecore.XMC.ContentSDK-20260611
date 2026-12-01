@@ -7,11 +7,11 @@ import {
 } from 'shadcn/components/ui/carousel';
 import { ArrowRight } from 'lucide-react';
 import {
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { IGQLImageField, IGQLLinkField, IGQLRichTextField, IGQLTextField } from 'src/types/igql';
 import { useMemo, type JSX } from 'react';
 import { Button } from 'shadcd/components/ui/button';

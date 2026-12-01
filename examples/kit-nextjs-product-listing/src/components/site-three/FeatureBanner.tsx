@@ -1,6 +1,7 @@
 'use client';
 
-import { Text as ContentSdkText, NextImage as ContentSdkImage } from '@sitecore-content-sdk/nextjs';
+import { Text as ContentSdkText } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { useMemo } from 'react';
 import { IGQLImageField, IGQLLinkField, IGQLTextField } from 'types/igql';
 

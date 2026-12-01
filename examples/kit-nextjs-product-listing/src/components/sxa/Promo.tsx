@@ -1,12 +1,12 @@
 import React, { type JSX } from 'react';
 import {
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   RichText as ContentSdkRichText,
   ImageField,
   Field,
   LinkField,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { Button } from '@/components/ui/button';
 
 interface Fields {

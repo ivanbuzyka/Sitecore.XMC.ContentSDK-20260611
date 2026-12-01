@@ -1,10 +1,10 @@
 import {
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   LinkField,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { IGQLImageField, IGQLLinkField, IGQLRichTextField, IGQLTextField } from 'src/types/igql';
 import { Button } from 'shadcd/components/ui/button';
 import { ReactNode, useMemo, type JSX } from 'react';

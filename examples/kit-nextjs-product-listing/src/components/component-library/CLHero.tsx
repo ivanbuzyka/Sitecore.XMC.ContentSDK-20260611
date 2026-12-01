@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button';
 import {
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
@@ -8,6 +7,7 @@ import {
   Field,
   LinkField,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { ComponentProps } from '@/lib/component-props';
 
 interface Fields {

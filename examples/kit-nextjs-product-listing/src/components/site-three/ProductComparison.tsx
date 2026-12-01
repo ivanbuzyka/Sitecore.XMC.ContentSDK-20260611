@@ -2,10 +2,10 @@
 
 import {
   Text as ContentSdkText,
-  NextImage as ContentSdkImage,
   Field,
   ImageField,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import React from 'react';

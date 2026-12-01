@@ -1,11 +1,11 @@
 import {
   Field,
   ImageField,
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   LinkField,
   Text,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { ComponentProps } from 'lib/component-props';
 import React, { CSSProperties, type JSX } from 'react';
 

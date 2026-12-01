@@ -3,12 +3,12 @@
 import { useContainerOffsets } from '@/hooks/useContainerOffsets';
 import {
   Text as ContentSdkText,
-  NextImage as ContentSdkImage,
   Link as ContentSdkLink,
   ImageField,
   Field,
   LinkField,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 
 interface Fields {
   Eyebrow: Field<string>;

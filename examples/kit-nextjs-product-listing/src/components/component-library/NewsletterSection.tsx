@@ -1,11 +1,11 @@
 import { Button } from 'shadcn/components/ui/button';
 import {
-  NextImage as ContentSdkImage,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
   ImageField,
   Field,
 } from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage } from '@/components/content-sdk/NextImage';
 import { Input } from 'shadcd/components/ui/input';
 
 interface Fields {
