@@ -6,6 +6,7 @@
 - [Developer Expectations](#developer-expectations)
 - [Preconditions](#preconditions)
 - [Build and run site locally](#build-and-run-site-locally)
+- [Incremental Static Regeneration](#incremental-static-regeneration)
 - [Add Editing host to XM Cloud](#add-editing-host-to-xm-cloud)
 - [Documentation](#documentation)
 
@@ -40,6 +41,23 @@ SYNC is a clean, bold, product-focused site template with a homepage, subpage, n
     ```npm run dev```
 8. Access the site:
 Visit http://localhost:3000 in your browser.
+
+## Incremental Static Regeneration
+
+The [Sitecore page route](src/app/[site]/[locale]/[[...path]]/page.tsx) exports `revalidate = 60`, enabling a one-minute revalidation interval for normal cached content pages. This short interval supports live Vercel testing; increase it after testing to suit your content freshness requirements.
+
+Revalidation is request-driven, not a scheduled refresh. After 60 seconds, the next request serves the cached page while Next.js regenerates it in the background. Successful regeneration replaces the cached page; if generation throws because Experience Edge fails, the last successfully generated page remains available. Preview/editing requests and pages without a cached version do not have this protection.
+
+To test on Vercel:
+
+1. Deploy with Experience Edge healthy, then request the normal published page to ensure it is cached.
+2. Wait more than 60 seconds, request the page, and verify that a published content change appears after background regeneration completes.
+3. In an isolated test environment, simulate an Edge failure after warming the page. Wait more than 60 seconds and confirm repeated requests still return the previous content.
+4. Restore Edge access, request the page again, and verify that content updates after a successful regeneration.
+
+Redirect and personalization proxies can contact Edge before a cached page is served. In particular, a stalled redirect lookup is not bounded by this revalidation interval and can still delay or time out the request. Cached HTML also does not guarantee availability of uncached Edge media or styles.
+
+For local production-mode testing, run `npm run build` followed by `npm run next:start`; `npm run dev` does not demonstrate production ISR behavior.
 
 ## Add Editing host to XM Cloud
 

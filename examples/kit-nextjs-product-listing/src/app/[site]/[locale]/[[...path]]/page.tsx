@@ -14,6 +14,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { getBaseUrl } from 'lib/utils';
 
+export const revalidate = 60;
+
 type PageProps = {
   params: Promise<{
     site: string;
