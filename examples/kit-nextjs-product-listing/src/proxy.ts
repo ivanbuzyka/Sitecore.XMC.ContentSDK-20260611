@@ -4,13 +4,13 @@ import {
   PreviewProxy,
   AppRouterMultisiteProxy,
   PersonalizeProxy,
-  RedirectsProxy,
   LocaleProxy,
 } from '@sitecore-content-sdk/nextjs/proxy';
 import sites from '.sitecore/sites.json';
 import scConfig from 'sitecore.config';
 import { routing } from './i18n/routing';
 import client from './lib/sitecore-client';
+import { TimeoutRedirectsProxy } from './lib/redirects-proxy';
 
 const preview = new PreviewProxy({
     client,
@@ -46,7 +46,7 @@ const multisite = new AppRouterMultisiteProxy({
   skip: () => false,
 });
 
-const redirects = new RedirectsProxy({
+const redirects = new TimeoutRedirectsProxy({
   /**
    * List of sites for site resolver to work with
    */

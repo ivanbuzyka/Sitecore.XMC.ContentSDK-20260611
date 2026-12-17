@@ -57,7 +57,9 @@ To test on Vercel:
 
 For fault injection without redeploying this head, deploy the separate [Experience Edge test proxy](../experience-edge-test-proxy/README.md) and set `SITECORE_EDGE_TEST_PROXY_URL` to its origin in an isolated test deployment. Leave it unset for normal Edge access. Configure a future UTC start time and duration in minutes on the proxy, then warm this head's cache before the window starts. The proxy automatically injects faults during the window and recovers afterward, without storage or runtime controls.
 
-Redirect and personalization proxies can contact Edge before a cached page is served. In particular, a stalled redirect lookup is not bounded by this revalidation interval and can still delay or time out the request. Cached HTML also does not guarantee availability of uncached Edge media or styles.
+Redirect and personalization proxies can contact Edge before a cached page is served. Redirect lookups have a 500 ms HTTP deadline, including response body consumption, and do not retry failed requests. On timeout or upstream failure, the SDK logs the failure and continues with the originally requested page rather than blocking cached content. Successful redirect rules still use the SDK's existing cache. Personalization retains its existing default 400 ms Edge timeout; these sequential steps can add to request latency independently of ISR.
+
+During a redirect outage, URLs that normally redirect may serve their original page or return 404. Redirect rules must not be used as access control. This timeout does not apply to layout/dictionary fetching during page generation, and uncached pages still require successful generation. Cached HTML also does not guarantee availability of uncached Edge media or styles.
 
 For local production-mode testing, run `npm run build` followed by `npm run next:start`; `npm run dev` does not demonstrate production ISR behavior.
 
