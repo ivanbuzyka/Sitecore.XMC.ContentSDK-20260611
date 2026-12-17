@@ -13,4 +13,10 @@ const rewriteMediaUrl = createMediaUrlRewriter(getMediaUrlRewriteConfig());
  */
 export default defineConfig({
   rewriteMediaUrls: rewriteMediaUrl,
+  api: {
+    edge: {
+      contextId: process.env.SITECORE_EDGE_CONTEXT_ID || '',
+      edgeUrl: process.env.SITECORE_EDGE_TEST_PROXY_URL,
+    },
+  },
 });
