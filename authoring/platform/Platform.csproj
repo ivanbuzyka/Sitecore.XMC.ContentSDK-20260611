@@ -70,6 +70,7 @@
   <ItemGroup>
     <None Include="Platform.wpp.targets" />
     <Content Include="App_Config\Include\**\*" />
+    <Content Include="sitecore modules\items\**\*" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
     <None Include="README.md" />
     <None Include="web.config" />
